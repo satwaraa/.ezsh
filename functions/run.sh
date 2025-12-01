@@ -6,7 +6,7 @@ run() {
   # Handle direct file execution if a file argument is provided
   if [ -n "$file_arg" ] && [ -f "$file_arg" ]; then
     local file_ext="${file_arg##*.}"
-    
+
     # Run based on file extension
     case "$file_ext" in
       ts)
@@ -52,7 +52,7 @@ run() {
     [ -f "ecosystem.config.js" ] && ecosystem_file="ecosystem.config.js"
     [ -f "ecosystem.config.cjs" ] && ecosystem_file="ecosystem.config.cjs"
     [ -f "ecosystem.config.mjs" ] && ecosystem_file="ecosystem.config.mjs"
-    
+
     if [ -n "$ecosystem_file" ]; then
       if [ -f "package.json" ] || [ -f "composer.json" ] || [ -f ".turbo" ] || [ -f "turbo.json" ]; then
         # Build options list for user selection
@@ -102,6 +102,8 @@ run() {
       fi
     elif [ -f ".turbo" ] || [ -f "turbo.json" ]; then
       choice="t"
+    elif [ -f "Cargo.toml" ]; then
+      choice="r"
     else
       echo "No supported configuration files found in the current directory."
       return 1
@@ -122,14 +124,14 @@ run() {
       fi
       return 1
       ;;
-    e) 
+    e)
       # Run ecosystem config
       local ecosystem_file=""
       [ -f "ecosystem.config.js" ] && ecosystem_file="ecosystem.config.js"
       [ -f "ecosystem.config.cjs" ] && ecosystem_file="ecosystem.config.cjs"
       [ -f "ecosystem.config.mjs" ] && ecosystem_file="ecosystem.config.mjs"
       [ -n "$file_arg" ] && ecosystem_file="$file_arg"
-      eval "pm2 start $ecosystem_file" 
+      eval "pm2 start $ecosystem_file"
       ;;
     t)
       # Run turbo build
@@ -149,7 +151,7 @@ run() {
             return 0
           fi
         done
-        
+
         # Fallbacks if no scripts found
         if [ -f "artisan" ]; then
           eval "php artisan serve"
@@ -162,6 +164,10 @@ run() {
       ;;
     n)
       echo "Skipping running ecosystem.config.js"
+      ;;
+    r)
+      eval "cargo run"
+      return 0
       ;;
     *)
       echo "Invalid choice. Please select a valid option."
