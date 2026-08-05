@@ -7,7 +7,7 @@ ce() {
     rw_status=$?
 
     if (( rw_status == 0 )); then
-        code . && exit
+       z "$@" &&  code . && exit
     elif [[ "$output" == *"already in the only match"* ]]; then
         code . && exit
     else
@@ -21,7 +21,7 @@ nv(){
     rw_status=$?
 
     if (( rw_status == 0 )); then
-        nvim .
+        z "$@" && nvim .
     elif [[ "$output" == *"already in the only match"* ]]; then
         nvim .
     else
